@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+*.zip
+
+# env / secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# logs & caches
+*.log
+npm-debug.log*
+.cache/
+.vite/
+coverage/
+
+# editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# AWS / Amplify local state
+.amplify/
+amplify_outputs.json
+amplifyconfiguration.json
+aws-exports.js
