@@ -47,8 +47,21 @@ track). Deadline: 2027-01-15.
   `Bonjour, fuite urgente…` or `Hi, need a quote…`) and inject it as a
   simulated webhook to prove classification happens live, not on a static
   page.
-- **Stats at a glance** — leads today, how many en français, how many urgent,
-  how many awaiting approval.
+- **Stats at a glance** — leads today, how many en français, how many urgent
+  (unreplied), how many awaiting approval, how many replied.
+- **Filters + search** — All / Français / English / Urgent / Awaiting
+  approval / Replied, plus free-text search over name, message and channel.
+- **Explainable triage** — every lead shows the matched signals behind its
+  classification (`fr:bonjour`, `urgent:fuite`, …), so the owner can audit
+  why a lead was routed the way it was.
+- **Editable bilingual templates** — edit EN/FR text inline and insert a
+  template into the draft; insertion is blocked when the lead's language is
+  missing, so a French customer can never receive the English version.
+- **Live SLA clocks + activity log** — waiting times tick in real time;
+  every sent reply is logged with its response time.
+- **Persistence + CSV export** — demo state survives reloads
+  (`localStorage`); one click exports all leads to CSV. "Reset demo"
+  restores the seed data.
 
 ## How it works
 
@@ -66,9 +79,13 @@ intent keyword sets. That is a deliberate product choice for v1:
   classifier (e.g. Amazon Bedrock) can replace the rules later without
   touching the UI.
 
-Unit tests for the classifier live in `src/classifier.test.js`
-(French urgent leak, English quote + approval flag, French reply language,
-English emergency).
+Unit tests for the classifier live in `src/classifier.test.js` (8 tests:
+French urgent leak, English quote + approval flag, French reply language,
+English emergency, signal explainability, French quote routing, plain
+inquiry, and a sweep over all seed leads).
+
+Built with an AI coding agent using the AWS Agent Toolkit Amplify skill —
+see [`docs/agent-toolkit-proof.md`](docs/agent-toolkit-proof.md).
 
 ### Project layout
 

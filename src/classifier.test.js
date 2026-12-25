@@ -4,3 +4,7 @@ test('french urgent leak',()=>{const c=classify("Bonjour, j'ai une fuite d'eau u
 test('english quote',()=>{const c=classify('Hi, could I get a quote for a bathroom renovation next week?');assert.equal(c.language,'en');assert.equal(c.intent,'quote');assert.equal(c.needsApproval,true);});
 test('french reply never english',()=>{const c=classify('Bonjour, je voudrais une soumission pour des travaux de toiture, merci');const d=draftReply({name:'Marie Tremblay'},c);assert.match(d,/Bonjour Marie/);});
 test('english emergency',()=>{const c=classify('Urgent: no heat and pipes may freeze, please call asap');assert.equal(c.urgency,'high');assert.equal(c.language,'en');});
+test('signals explain the decision',()=>{const c=classify("Bonjour, fuite urgente, merci");assert.ok(c.signals.includes('fr:bonjour'));assert.ok(c.signals.some(s=>s.startsWith('urgent:')));});
+test('french quote needs approval, not emergency',()=>{const c=classify('Bonjour, je voudrais une soumission pour la toiture, merci');assert.equal(c.language,'fr');assert.equal(c.intent,'quote');assert.equal(c.needsApproval,true);});
+test('plain english inquiry is low urgency',()=>{const c=classify('Hello, what are your opening hours this week?');assert.equal(c.language,'en');assert.equal(c.urgency,'low');assert.equal(c.needsApproval,false);});
+test('seed leads all classify into a language',async()=>{const {SEED_LEADS}=await import('./seed.js');for(const l of SEED_LEADS){const c=classify(l.message);assert.ok(['en','fr'].includes(c.language),l.name);assert.ok(c.signals.length>0,l.name);}});
