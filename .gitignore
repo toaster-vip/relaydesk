@@ -31,3 +31,6 @@ coverage/
 amplify_outputs.json
 amplifyconfiguration.json
 aws-exports.js
+
+# Agent skill install artifact (see docs/agent-toolkit-proof.md)
+.agents/
