@@ -15,13 +15,7 @@ reply **in the lead's own language** for the owner to approve and send.
 Built for the **AWS Amplify Your Ideas** challenge (Commercial Potential
 track). Deadline: 2027-01-15.
 
-<!-- Screenshot placeholder: replace with a real capture before submission.
-     Suggested shot: inbox list (left) + French urgent lead with drafted
-     reply (right), stats bar visible.
-![RelayDesk inbox](docs/screenshot.png)
--->
-> 📸 **Screenshot:** _placeholder — add `docs/screenshot.png` (inbox + drafted
-> French reply) before final submission._
+![RelayDesk inbox — bilingual triage with a French reply draft ready for approval](docs/screenshot.png)
 
 ## Features
 
